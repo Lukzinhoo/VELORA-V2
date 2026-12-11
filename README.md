@@ -1,5 +1,11 @@
 
 <div align="center">
+  <img src="./velora-banner.png" alt="VELORA - Plataforma de Gestão Financeira" width="100%" />
+</div>
+
+
+
+<div align="center">
 
 # V E L O R A
 
