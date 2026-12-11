@@ -1,0 +1,494 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ========================================
+// ENUMS
+// ========================================
+
+enum AccountType {
+  CHECKING
+  SAVINGS
+  CASH
+  INVESTMENT
+  OTHER
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum InvoiceStatus {
+  OPEN
+  CLOSED
+  PAID
+  OVERDUE
+}
+
+enum RecurrenceFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+// ========================================
+// USUARIOS
+// ========================================
+
+model User {
+  id            String    @id @default(uuid()) @db.Uuid
+  name          String?
+  email         String    @unique
+  passwordHash  String?
+  avatarUrl     String?
+  emailVerified DateTime?
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sessions       Session[]
+  passwordResets PasswordReset[]
+  accounts       Account[]
+  categories     Category[]
+  transactions   Transaction[]
+  creditCards    CreditCard[]
+  invoices       Invoice[]
+  installments   Installment[]
+  budgets        Budget[]
+  financialGoals FinancialGoal[]
+  events         Event[]
+  tasks          Task[]
+  reminders      Reminder[]
+  recurringRules RecurringRule[]
+  settings       UserSettings?
+  auditLogs      AuditLog[]
+
+  @@map("users")
+}
+
+// ========================================
+// AUTENTICACAO
+// ========================================
+
+model Session {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@map("sessions")
+}
+
+model PasswordReset {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_resets")
+}
+
+// ========================================
+// CONTAS FINANCEIRAS
+// ========================================
+
+model Account {
+  id             String      @id @default(uuid()) @db.Uuid
+  userId         String      @db.Uuid
+  name           String
+  type           AccountType
+  initialBalance Decimal     @default(0) @db.Decimal(15, 2)
+  currency       String      @default("BRL") @db.VarChar(3)
+  color          String?
+  icon           String?
+  active         Boolean     @default(true)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@unique([userId, id])
+  @@index([userId, active])
+  @@map("accounts")
+}
+
+// ========================================
+// CATEGORIAS
+// ========================================
+
+model Category {
+  id        String          @id @default(uuid()) @db.Uuid
+  userId    String          @db.Uuid
+  name      String
+  type      TransactionType
+  color     String?
+  icon      String?
+  active    Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  budgets      Budget[]
+
+  @@unique([userId, id])
+  @@unique([userId, name, type])
+  @@map("categories")
+}
+
+// ========================================
+// RECEITAS E DESPESAS
+// ========================================
+
+model Transaction {
+  id          String            @id @default(uuid()) @db.Uuid
+  userId      String            @db.Uuid
+  accountId   String            @db.Uuid
+  categoryId  String?           @db.Uuid
+  description String
+  amount      Decimal           @db.Decimal(15, 2)
+  type        TransactionType
+  status      TransactionStatus @default(PENDING)
+  date        DateTime
+  notes       String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  account Account @relation(fields: [userId, accountId], references: [userId, id], onDelete: Restrict)
+
+  category Category? @relation(fields: [userId, categoryId], references: [userId, id], onDelete: Restrict)
+
+  @@index([userId, date])
+  @@index([userId, type, status])
+  @@index([userId, accountId])
+  @@map("transactions")
+}
+
+// ========================================
+// CARTOES DE CREDITO
+// ========================================
+
+model CreditCard {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  name        String
+  lastFour    String?  @db.VarChar(4)
+  brand       String?
+  creditLimit Decimal  @db.Decimal(15, 2)
+  closingDay  Int
+  dueDay      Int
+  color       String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoices     Invoice[]
+  installments Installment[]
+
+  @@unique([userId, id])
+  @@index([userId])
+  @@map("credit_cards")
+}
+
+// ========================================
+// FATURAS
+// ========================================
+
+model Invoice {
+  id           String        @id @default(uuid()) @db.Uuid
+  userId       String        @db.Uuid
+  creditCardId String        @db.Uuid
+  month        Int
+  year         Int
+  closingDate  DateTime
+  dueDate      DateTime
+  status       InvoiceStatus @default(OPEN)
+  paidAt       DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  creditCard CreditCard @relation(fields: [userId, creditCardId], references: [userId, id], onDelete: Restrict)
+
+  installments Installment[]
+
+  @@unique([userId, creditCardId, id])
+  @@unique([creditCardId, month, year])
+  @@index([userId, dueDate])
+  @@map("invoices")
+}
+
+// ========================================
+// PARCELAMENTOS
+// ========================================
+
+model Installment {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  creditCardId String   @db.Uuid
+  invoiceId    String?  @db.Uuid
+  purchaseId   String   @db.Uuid
+  description  String
+  amount       Decimal  @db.Decimal(15, 2)
+  number       Int
+  total        Int
+  dueDate      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  creditCard CreditCard @relation(fields: [userId, creditCardId], references: [userId, id], onDelete: Restrict)
+
+  invoice Invoice? @relation(fields: [userId, creditCardId, invoiceId], references: [userId, creditCardId, id], onDelete: Restrict)
+
+  @@unique([userId, purchaseId, number])
+  @@index([userId, dueDate])
+  @@map("installments")
+}
+
+// ========================================
+// ORCAMENTOS
+// ========================================
+
+model Budget {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  categoryId String   @db.Uuid
+  amount     Decimal  @db.Decimal(15, 2)
+  month      Int
+  year       Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  category Category @relation(fields: [userId, categoryId], references: [userId, id], onDelete: Restrict)
+
+  @@unique([userId, categoryId, month, year])
+  @@index([userId, year, month])
+  @@map("budgets")
+}
+
+// ========================================
+// METAS FINANCEIRAS
+// ========================================
+
+model FinancialGoal {
+  id            String    @id @default(uuid()) @db.Uuid
+  userId        String    @db.Uuid
+  name          String
+  description   String?
+  targetAmount  Decimal   @db.Decimal(15, 2)
+  currentAmount Decimal   @default(0) @db.Decimal(15, 2)
+  targetDate    DateTime?
+  completedAt   DateTime?
+  color         String?
+  icon          String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("financial_goals")
+}
+
+// ========================================
+// AGENDA
+// ========================================
+
+model Event {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  title       String
+  description String?
+  location    String?
+  startsAt    DateTime
+  endsAt      DateTime
+  allDay      Boolean  @default(false)
+  color       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reminders Reminder[]
+
+  @@unique([userId, id])
+  @@index([userId, startsAt])
+  @@map("events")
+}
+
+// ========================================
+// TAREFAS
+// ========================================
+
+model Task {
+  id          String     @id @default(uuid()) @db.Uuid
+  userId      String     @db.Uuid
+  title       String
+  description String?
+  status      TaskStatus @default(PENDING)
+  priority    Priority   @default(MEDIUM)
+  dueAt       DateTime?
+  completedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reminders Reminder[]
+
+  @@unique([userId, id])
+  @@index([userId, status, dueAt])
+  @@map("tasks")
+}
+
+// ========================================
+// LEMBRETES
+// ========================================
+
+model Reminder {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  eventId   String?   @db.Uuid
+  taskId    String?   @db.Uuid
+  title     String
+  message   String?
+  remindAt  DateTime
+  sentAt    DateTime?
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  event Event? @relation(fields: [userId, eventId], references: [userId, id], onDelete: Cascade)
+
+  task Task? @relation(fields: [userId, taskId], references: [userId, id], onDelete: Cascade)
+
+  @@index([active, sentAt, remindAt])
+  @@index([userId, remindAt])
+  @@map("reminders")
+}
+
+// ========================================
+// RECORRENCIAS
+// ========================================
+
+model RecurringRule {
+  id        String              @id @default(uuid()) @db.Uuid
+  userId    String              @db.Uuid
+  name      String
+  frequency RecurrenceFrequency
+  interval  Int                 @default(1)
+  startsAt  DateTime
+  endsAt    DateTime?
+  nextRunAt DateTime?
+  active    Boolean             @default(true)
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([active, nextRunAt])
+  @@index([userId])
+  @@map("recurring_rules")
+}
+
+// ========================================
+// CONFIGURACOES
+// ========================================
+
+model UserSettings {
+  id                  String   @id @default(uuid()) @db.Uuid
+  userId              String   @unique @db.Uuid
+  language            String   @default("pt-BR")
+  currency            String   @default("BRL") @db.VarChar(3)
+  timezone            String   @default("America/Recife")
+  theme               String   @default("system")
+  notifications       Boolean  @default(true)
+  financialAlerts     Boolean  @default(true)
+  agendaNotifications Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+// ========================================
+// AUDITORIA
+// ========================================
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String?  @db.Uuid
+  action    String
+  entity    String?
+  entityId  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@map("audit_logs")
+}
+
+model AuthRateLimit {
+  id          String   @id @default(uuid()) @db.Uuid
+  scope       String   @db.VarChar(50)
+  keyHash     String   @db.VarChar(64)
+  attempts    Int      @default(0)
+  windowStart DateTime
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([scope, keyHash])
+  @@index([expiresAt])
+  @@map("auth_rate_limits")
+}

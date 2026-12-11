@@ -1,0 +1,65 @@
+.loading {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.heading,
+.card,
+.content {
+  background: linear-gradient(
+    100deg,
+    #101713 20%,
+    #1c2c23 50%,
+    #101713 80%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border: 1px solid #23372c;
+  border-radius: 16px;
+}
+
+.heading {
+  width: 240px;
+  max-width: 100%;
+  height: 36px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  height: 135px;
+}
+
+.content {
+  height: 300px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading,
+  .card,
+  .content {
+    animation: none;
+  }
+}

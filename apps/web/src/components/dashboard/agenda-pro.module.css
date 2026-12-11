@@ -1,0 +1,1145 @@
+.agenda {
+  --surface: #101713;
+  --border: #26372d;
+  --muted: #91a198;
+  --green: #10b981;
+
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  width: 100%;
+  color: #f8fafc;
+}
+
+.agenda *,
+.agenda *::before,
+.agenda *::after {
+  box-sizing: border-box;
+}
+
+.agenda button,
+.agenda input {
+  font: inherit;
+}
+
+.agenda button {
+  cursor: pointer;
+}
+
+.agenda button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.agenda button:focus-visible,
+.agenda input:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 3px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #10b981;
+}
+
+.header h1 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -1.2px;
+  margin: 8px 0;
+}
+
+.header p,
+.detailsHeader p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.primary,
+.secondary,
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .15s, border-color .15s;
+}
+
+.primary {
+  border: 1px solid #10b981;
+  background: #10b981;
+  color: #052e16;
+  padding: 10px 18px;
+}
+
+.primary:hover {
+  background: #34d399;
+}
+
+.secondary {
+  border: 1px solid var(--border);
+  background: #151f19;
+  color: #e2e8e4;
+  padding: 9px 14px;
+}
+
+.secondary:hover,
+.iconButton:hover {
+  background: #1d3024;
+  border-color: #3c6c50;
+}
+
+.iconButton {
+  width: 36px;
+  min-height: 36px;
+  background: transparent;
+  color: #a8b8ad;
+  border: 1px solid transparent;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.statTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat strong {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.green,
+.eventDot {
+  color: #34d399;
+}
+
+.amber,
+.reminderDot {
+  color: #fbbf24;
+}
+
+.blue {
+  color: #60a5fa;
+}
+
+.calendar,
+.details {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px;
+}
+
+.monthNavigation,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.monthNavigation h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.segmented,
+.typeSelector {
+  display: flex;
+  padding: 4px;
+  gap: 3px;
+  background: #090d0c;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.segmented button,
+.typeSelector button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+.segmented .active,
+.typeSelector .active {
+  background: #214333;
+  color: #6ee7b7;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  padding: 0 20px 18px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 11px;
+}
+
+.filters .filterActive {
+  border-color: #315640;
+  color: #d1fae5;
+  background: #16291e;
+}
+
+.eventDot,
+.reminderDot,
+.eventChip i,
+.reminderChip i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.calendarScroll {
+  overflow-x: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: #26372d;
+  border-top: 1px solid var(--border);
+}
+
+.weekday {
+  padding: 13px 4px;
+  background: #101713;
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.cell {
+  min-width: 0;
+  min-height: 120px;
+  padding: 8px;
+  background: #111915;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.weekGrid .cell {
+  min-height: 350px;
+}
+
+.cell:hover {
+  background: #16231b;
+}
+
+.selectedCell {
+  background: #142e22;
+  box-shadow: inset 0 0 0 1px #10b981;
+}
+
+.outside {
+  background: #0d130f;
+}
+
+.outside .dateNumber {
+  color: #718078;
+}
+
+.cellHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dateNumber {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #d7e2db;
+  font-size: 12px;
+}
+
+.dateNumber:hover {
+  background: #294535;
+}
+
+.dateNumber.today {
+  background: #10b981;
+  color: #052e16;
+  font-weight: 700;
+}
+
+.addDay {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #91a198;
+}
+
+.addDay:hover {
+  background: #284b36;
+  color: #6ee7b7;
+}
+
+.cellBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+}
+
+.eventChip,
+.reminderChip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.eventChip {
+  color: #6ee7b7;
+  background: #153b2a;
+}
+
+.reminderChip {
+  color: #fcd34d;
+  background: #382d17;
+}
+
+.eventChip span,
+.reminderChip span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.more {
+  color: var(--muted);
+  font-size: 10px;
+  padding: 3px;
+}
+
+.details {
+  padding: 22px;
+}
+
+.detailsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.detailsHeader h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  text-transform: capitalize;
+}
+
+.timeline {
+  display: grid;
+  gap: 10px;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: #131e17;
+  border-radius: 10px;
+}
+
+.time {
+  display: grid;
+  gap: 5px;
+  min-width: 45px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.time small,
+.timelineInfo small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.eventBar,
+.reminderBar {
+  width: 3px;
+  min-height: 46px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.eventBar {
+  background: #10b981;
+}
+
+.reminderBar {
+  background: #f59e0b;
+}
+
+.timelineInfo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.timelineInfo strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 12px;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  background: #193526;
+  color: #34d399;
+}
+
+.empty strong {
+  font-size: 16px;
+}
+
+.empty p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.textButton {
+  border: 0;
+  background: transparent;
+  color: #34d399;
+  font-size: 12px;
+}
+
+.dayView {
+  border-top: 1px solid var(--border);
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.hourRow {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  min-height: 54px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hourRow > span {
+  padding: 14px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.hourEvents {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 8px;
+  border-left: 1px solid var(--border);
+}
+
+.dialog {
+  position: fixed;
+  width: min(480px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  color: #f8fafc;
+  background: #101713;
+  border: 1px solid #34513f;
+  border-radius: 20px;
+  box-shadow: 0 24px 100px #0009;
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(5px);
+}
+
+.modal {
+  display: grid;
+  gap: 20px;
+  padding: 26px;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.modalHeader h2 {
+  font-size: 24px;
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.typeSelector button {
+  flex: 1;
+  padding: 12px 8px;
+}
+
+.modal label {
+  display: grid;
+  gap: 8px;
+  color: #cbd8cf;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.modal input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #2c4033;
+  border-radius: 9px;
+  background: #0c130e;
+  color: #f8fafc;
+  color-scheme: dark;
+  font-size: 13px;
+}
+
+.modal input::placeholder {
+  color: #64756a;
+}
+
+.timezone {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.error {
+  background: #371b1b;
+  color: #fca5a5;
+  border: 1px solid #653232;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12px;
+}
+
+.loading {
+  color: #91a198;
+  padding: 30px;
+}
+
+@media (max-width: 800px) {
+  .agenda {
+    gap: 16px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 12px;
+  }
+
+  .stat strong {
+    font-size: 24px;
+  }
+
+  .statTop {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat small {
+    font-size: 10px;
+  }
+
+  .toolbar {
+    padding: 14px;
+  }
+
+  .filters {
+    padding: 0 14px 14px;
+  }
+
+  .grid {
+    min-width: 0;
+  }
+
+  .cell {
+    min-height: 78px;
+    padding: 4px;
+  }
+
+  .dateNumber {
+    width: 23px;
+    height: 23px;
+    font-size: 11px;
+  }
+
+  .addDay {
+    width: 16px;
+  }
+
+  .eventChip,
+  .reminderChip {
+    padding: 3px;
+    font-size: 9px;
+  }
+
+  .details {
+    padding: 14px;
+  }
+
+  .monthNavigation h2 {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .statTop svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .cellBody .eventChip span,
+  .cellBody .reminderChip span {
+    display: none;
+  }
+
+  .cellBody {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+
+  .cellBody .eventChip,
+  .cellBody .reminderChip {
+    width: auto;
+    background: transparent;
+  }
+
+  .modal {
+    padding: 18px;
+  }
+
+  .weekday {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agenda * {
+    transition: none;
+  }
+}
+
+
+/* VELORA_CALENDAR_DESIGN_V23 */
+
+/* CALENDARIO LIMPO E COMPACTO */
+
+.agenda .calendar {
+  background: #101713;
+  border: 1px solid #1b2920;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.agenda .toolbar {
+  padding: 0 0 14px;
+}
+
+.agenda .monthNavigation {
+  gap: 6px;
+}
+
+.agenda .monthNavigation h2 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.4px;
+}
+
+.agenda .filters {
+  padding: 0 0 14px;
+}
+
+.agenda .grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  background: transparent;
+  border: 0;
+}
+
+.agenda .weekday {
+  background: transparent;
+  color: #c0cbc4;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 6px 0;
+  text-transform: capitalize;
+}
+
+.agenda .cell {
+  position: relative;
+  min-width: 0;
+  min-height: 88px;
+  height: auto;
+  padding: 7px;
+  gap: 4px;
+  background: #141f19;
+  border: 1px solid #293b30;
+  border-radius: 8px;
+  box-shadow: none;
+  transition: background .15s, border-color .15s;
+}
+
+.agenda .cell:hover {
+  background: #192a20;
+  border-color: #3b5a47;
+}
+
+.agenda .cell.selectedCell {
+  background: #174936;
+  border-color: #10b981;
+  box-shadow: none;
+}
+
+/* DIAS FORA DO MES */
+
+.agenda .cell.outside {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.agenda .weekGrid .cell.outside {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: .6;
+}
+
+/* REMOVER INTERFERENCIA DOS BOTOES GLOBAIS */
+
+.agenda .cell button.dateNumber,
+.agenda .cell button.addDay,
+.agenda .cell button.cellBody {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  transform: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  font-family: inherit !important;
+  text-transform: none !important;
+}
+
+/* NUMERO DO DIA */
+
+.agenda .cell button.dateNumber {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 26px !important;
+  height: 24px !important;
+  padding: 0 3px !important;
+  border-radius: 5px !important;
+  color: #f1f5f2 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+}
+
+.agenda .cell button.dateNumber.today {
+  color: #34d399 !important;
+  font-weight: 700 !important;
+}
+
+.agenda .selectedCell button.dateNumber {
+  color: #a7f3d0 !important;
+  font-weight: 600 !important;
+}
+
+/* BOTAO ADICIONAR DISCRETO */
+
+.agenda .cell button.addDay {
+  display: grid !important;
+  place-items: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  border-radius: 5px !important;
+  color: #91a198 !important;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.agenda .cell:hover button.addDay,
+.agenda .cell:focus-within button.addDay,
+.agenda .selectedCell button.addDay {
+  opacity: 1;
+}
+
+.agenda .cell button.addDay:hover {
+  background: #284c37 !important;
+  color: #6ee7b7 !important;
+}
+
+/* AREA INTERNA SEM BLOCOS VERDES */
+
+.agenda .cell button.cellBody {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  align-content: flex-start !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 3px !important;
+  gap: 5px !important;
+  border-radius: 0 !important;
+  color: #f8fafc !important;
+}
+
+/* PONTOS COLORIDOS DOS EVENTOS */
+
+.agenda .cellBody .eventChip,
+.agenda .cellBody .reminderChip {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.agenda .cellBody .eventChip span,
+.agenda .cellBody .reminderChip span {
+  display: none !important;
+}
+
+.agenda .cellBody .eventChip i,
+.agenda .cellBody .reminderChip i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.agenda .cellBody .eventChip i {
+  background: #10b981;
+}
+
+.agenda .cellBody .reminderChip i {
+  background: #f59e0b;
+}
+
+.agenda .cellBody .more {
+  font-size: 10px;
+  color: #91a198;
+  padding: 0;
+}
+
+/* NAVEGACAO DO CALENDARIO */
+
+.agenda .toolbar button.iconButton {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  color: #b8c6bd !important;
+}
+
+.agenda .toolbar button.secondary {
+  background: transparent !important;
+  border: 1px solid #34483b !important;
+  border-radius: 20px !important;
+  min-height: 30px !important;
+  padding: 5px 14px !important;
+  color: #e2e8e4 !important;
+  box-shadow: none !important;
+}
+
+/* MODO SEMANAL */
+
+.agenda .weekGrid .cell {
+  min-height: 180px;
+}
+
+.agenda .weekGrid .cell button.cellBody {
+  flex-direction: column !important;
+}
+
+.agenda .weekGrid .cellBody .eventChip span,
+.agenda .weekGrid .cellBody .reminderChip span {
+  display: block !important;
+}
+
+.agenda .weekGrid .cellBody .eventChip,
+.agenda .weekGrid .cellBody .reminderChip {
+  width: 100% !important;
+  padding: 5px !important;
+}
+
+/* RESPONSIVIDADE */
+
+@media (min-width: 1200px) {
+  .agenda .cell {
+    min-height: 84px;
+  }
+}
+
+@media (max-width: 800px) {
+  .agenda .calendar {
+    padding: 10px;
+  }
+
+  .agenda .grid {
+    gap: 4px;
+  }
+
+  .agenda .cell {
+    min-height: 64px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+
+  .agenda .cell button.dateNumber {
+    font-size: 12px !important;
+  }
+
+  .agenda .weekday {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .agenda .grid {
+    gap: 3px;
+  }
+
+  .agenda .cell {
+    min-height: 48px;
+    padding: 3px;
+  }
+
+  .agenda .cell button.addDay {
+    display: none !important;
+  }
+
+  .agenda .cell button.dateNumber {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .agenda .cellBody .eventChip i,
+  .agenda .cellBody .reminderChip i {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+@media (hover: none) and (min-width: 481px) {
+  .agenda .cell button.addDay {
+    opacity: 1;
+  }
+}
+
+
+/* VELORA_CARD_AGENDA_V1 */
+
+.agenda .cardDot,
+.agenda .cardChip i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #60a5fa;
+}
+
+.agenda .cardChip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  width: 100%;
+  padding: 5px 6px;
+  border-radius: 5px;
+  background: #172e43;
+  color: #93c5fd;
+  font-size: 10px;
+}
+
+.agenda .cardChip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agenda .cardBar {
+  width: 3px;
+  min-height: 46px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: #60a5fa;
+}
+
+.agenda .cellBody .cardChip {
+  width: auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.agenda .cellBody .cardChip span {
+  display: none !important;
+}
+
+.agenda .weekGrid .cellBody .cardChip {
+  width: 100% !important;
+  padding: 5px !important;
+  background: #172e43 !important;
+}
+
+.agenda .weekGrid .cellBody .cardChip span {
+  display: block !important;
+}
+
+@media (max-width: 480px) {
+  .agenda .cellBody .cardChip i {
+    width: 5px;
+    height: 5px;
+  }
+}

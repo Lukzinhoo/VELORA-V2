@@ -1,0 +1,18 @@
+{
+  "name": "velora",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.2",
+    "turbo": "2.11.14",
+    "typescript": "7.0.2"
+  }
+}

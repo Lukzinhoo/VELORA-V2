@@ -1,0 +1,350 @@
+.calendar {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: #101713;
+  border: 1px solid #23372c;
+  border-radius: 20px;
+  padding: 24px;
+  color: #f8fafc;
+  margin-bottom: 24px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  color: #10b981;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.toolbar h2 {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 8px 0 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls button {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #2b4033;
+  border-radius: 9px;
+  background: #17221b;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  border-color: #10b981;
+  background: #1c3024;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  color: #91a198;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.eventDot,
+.reminderDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.eventDot {
+  background: #10b981;
+}
+
+.reminderDot {
+  background: #f59e0b;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #91a198;
+  padding: 12px 0;
+}
+
+.day,
+.empty {
+  min-width: 0;
+  min-height: 105px;
+  border-radius: 9px;
+  box-sizing: border-box;
+}
+
+.empty {
+  background: #0c120e;
+  border: 1px solid #18241c;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  background: #141e18;
+  border: 1px solid #23372c;
+  color: #f8fafc;
+  padding: 9px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.day:hover {
+  background: #1b2b21;
+  border-color: #3b6b50;
+}
+
+.day:focus-visible,
+.controls button:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+.selected {
+  background: #123526;
+  border-color: #10b981;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  font-size: 13px;
+}
+
+.today .number {
+  background: #10b981;
+  color: #052e16;
+  font-weight: 700;
+}
+
+.dayEvents {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  min-width: 0;
+}
+
+.eventChip,
+.reminderChip {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 5px;
+  padding: 4px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.eventChip {
+  background: #103b2a;
+  color: #6ee7b7;
+}
+
+.reminderChip {
+  background: #3a2c15;
+  color: #fcd34d;
+}
+
+.eventChip i,
+.reminderChip i {
+  flex: 0 0 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.eventChip span,
+.reminderChip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more {
+  font-size: 10px;
+  color: #91a198;
+}
+
+.details {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #23372c;
+}
+
+.detailsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.detailsHeader h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.detailsHeader > span {
+  color: #91a198;
+  font-size: 12px;
+}
+
+.noEvents {
+  display: grid;
+  gap: 8px;
+  padding: 24px 12px;
+  text-align: center;
+  color: #91a198;
+  background: #0d1510;
+  border: 1px dashed #2b4033;
+  border-radius: 12px;
+}
+
+.noEvents small {
+  font-size: 12px;
+}
+
+.records {
+  display: grid;
+  gap: 10px;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: #141e18;
+  border: 1px solid #23372c;
+  border-radius: 10px;
+}
+
+.eventBar,
+.reminderBar {
+  width: 4px;
+  min-height: 44px;
+  flex-shrink: 0;
+  border-radius: 5px;
+}
+
+.eventBar {
+  background: #10b981;
+}
+
+.reminderBar {
+  background: #f59e0b;
+}
+
+.recordInfo {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recordInfo strong {
+  font-size: 14px;
+}
+
+.recordInfo span,
+.recordInfo small {
+  font-size: 12px;
+  color: #91a198;
+}
+
+.recordType {
+  color: #91a198;
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .calendar {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .toolbar h2 {
+    font-size: 21px;
+  }
+
+  .grid {
+    gap: 3px;
+  }
+
+  .day,
+  .empty {
+    min-height: 62px;
+    padding: 4px;
+  }
+
+  .eventChip,
+  .reminderChip {
+    background: transparent;
+    padding: 0;
+  }
+
+  .eventChip span,
+  .reminderChip span {
+    display: none;
+  }
+
+  .dayEvents {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .recordType {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day {
+    transition: none;
+  }
+}
